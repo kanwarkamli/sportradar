@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthorBookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,3 +17,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('form', [AuthorBookController::class, 'index']);
+Route::get('view', [AuthorBookController::class, 'view']);
+Route::post('store', [AuthorBookController::class, 'store']);
